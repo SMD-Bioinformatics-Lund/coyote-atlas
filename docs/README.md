@@ -12,6 +12,8 @@ authenticated installation into that server's configured knowledgebase.
 
 - **Check the bundled data offline:** [install Atlas and validate its resources](getting-started.md).
 - **Install references into Coyote:** [configure API access](configuration.md), then follow the [installation steps](usage.md#explicit-installation).
+- **Update external reference releases:** [snapshot importers](knowledgebase-updates.md),
+  [HGNC/BioMart](hgnc-gene-installation.md), [VEP metadata and diagrams](vep-metadata-updates.md).
 - **Change the package:** use [editable development, tests and builds](development.md).
 
 Use the [command reference](reference.md) to look up arguments and resource

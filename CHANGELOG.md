@@ -2,6 +2,10 @@
 
 ## v1.0.0
 
+- Own the knowledgebase source importers and their tests through `coyote-atlas update`,
+  with optional database dependencies, explicit raw-file paths, offline VEP source
+  validation and transactional audit.
+
 - Maintain Atlas in its own repository with a reviewed Core Git dependency,
   standalone package checks and explicit application adoption.
 

@@ -1,7 +1,7 @@
 # Coyote Atlas repository instructions
 
 Atlas owns reviewed HGNC/VEP reference bundles, their manifests, validation and
-optional API publication. Clinical contracts belong to Coyote Core. The Coyote
+optional API publication and explicit knowledgebase source importers. Clinical contracts belong to Coyote Core. The Coyote
 application owns database initialization, authentication, authorization and audit.
 
 - Preserve bundle identities, source notices, record counts and SHA-256 checksums.
@@ -9,7 +9,8 @@ application owns database initialization, authentication, authorization and audi
   evidence and a new bundle identity.
 - Base commands must work without the server, database or reporting dependencies.
   Optional API routes use the server's existing permissions and repositories.
-  Importing Atlas or starting the application never installs reference records.
+  The optional `importers` extra reuses server mappings, transactions and audit;
+  importing Atlas or starting the application never installs reference records.
 - Keep Python code typed, follow Ruff conventions and document real behavior.
   Reuse Core contracts and keep its standalone dependency pinned to a reviewed commit.
 - Use synthetic fixtures and mocked transports. Tests must not contact databases,
