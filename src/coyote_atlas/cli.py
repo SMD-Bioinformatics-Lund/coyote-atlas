@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Ram Nanduri
 # SPDX-License-Identifier: GPL-3.0-only
 
-"""Inspect references offline or explicitly install a reviewed bundle through the API."""
+"""Inspect bundles, install through the API, or explicitly update reference sources."""
 
 from __future__ import annotations
 
@@ -10,11 +10,23 @@ import json
 import os
 import ssl
 import sys
+from importlib import import_module
 from pathlib import Path
 
 import httpx
 
 from coyote_atlas.bundle import ReferenceBundle
+
+IMPORTERS = {
+    "hgnc": "hgnc",
+    "vep-metadata": "vep_metadata",
+    "vep-diagrams": "vep_diagrams",
+    "brca-exchange": "brca_exchange",
+    "civic": "civic",
+    "cosmic": "cosmic",
+    "tp53": "tp53",
+    "clinpgx": "clinpgx",
+}
 
 
 def _install(args: argparse.Namespace, plan: dict) -> dict:
@@ -108,7 +120,32 @@ def main(argv: list[str] | None = None) -> int:
     install.add_argument(
         "--force", action="store_true", help="Request existing bundled repair semantics"
     )
+    update = commands.add_parser(
+        "update", help="Validate or explicitly import a reference source (importers extra)"
+    )
+    update.add_argument("source", choices=IMPORTERS)
+    update.add_argument("arguments", nargs=argparse.REMAINDER, help="Source-specific arguments")
     args = parser.parse_args(argv)
+    if args.command == "update":
+        if args.bundle is not None:
+            parser.error("--bundle selects offline/API bundles; use the importer's output options")
+        try:
+            importer = import_module(f"coyote_atlas.importers.{IMPORTERS[args.source]}")
+        except ModuleNotFoundError as exc:
+            if exc.name and exc.name.split(".")[0] in {
+                "coyote_mongo",
+                "pymongo",
+                "bson",
+                "dotenv",
+                "PIL",
+                "tinyhtml5",
+            }:
+                parser.error(
+                    "Reference updates require coyote-atlas[importers] and the reviewed "
+                    "Coyote server wheel; see the Atlas installation guide."
+                )
+            raise
+        return importer.main(args.arguments)
     bundle = ReferenceBundle(args.bundle) if args.bundle is not None else ReferenceBundle.packaged()
     try:
         result = bundle.inspect() if args.command == "inspect" else bundle.plan()

@@ -28,6 +28,12 @@ server's existing administrator authorization, audit and preservation rules.
 Installation is explicit; package imports and application startup do not write
 reference data.
 
+The optional `importers` extra adds explicit source updates through
+`coyote-atlas update`: HGNC/BioMart, VEP metadata and diagrams, BRCA Exchange,
+CIViC, TP53, COSMIC and ClinPGx. It reuses the selected server's database mappings
+and audit implementation; the base package does not require a database driver.
+Raw source paths and accepted formats are listed in the [command reference](docs/reference.md#raw-input-paths-and-formats).
+
 From this repository:
 
 ```bash
@@ -37,7 +43,7 @@ uv pip install -e .
 .venv/bin/coyote-atlas validate
 ```
 
-For an independent installation, use the [reviewed wheel instructions](docs/getting-started.md#install-from-release-wheels).
+For an independent installation, use the [reviewed wheel instructions](docs/getting-started.md#install-reviewed-wheels).
 These commands do not assume that Coyote packages have been published on PyPI.
 
 See [installation](docs/getting-started.md), [usage](docs/usage.md),

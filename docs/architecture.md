@@ -9,6 +9,11 @@ publication records.
 The base distribution depends on `coyote-core` and HTTPX. Neither offline verification nor HTTP installation imports
 the server or Mongo adapter. The `api` extra supplies `coyote-server` for the
 optional route factory, whose host imports occur only when that factory is loaded.
+The `importers` extra supplies the selected server, MongoDB driver and source parsing
+dependencies for `coyote_atlas.importers`. The base CLI loads these modules only for
+an explicit `update` command. Importers do not import API configuration or discover a
+parent application checkout. Core retains reference contracts and interpretation policy;
+the Mongo adapter retains mappings, transaction primitives and audit delivery.
 
 `ReferenceBundle` reads a checked manifest and validates snapshots using core
 models. It returns fresh decoded records without changing their values. The

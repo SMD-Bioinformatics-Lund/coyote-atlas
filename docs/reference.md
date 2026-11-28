@@ -8,8 +8,36 @@
 | `coyote-atlas validate` | Check complete inventory, hashes, contracts and diagram references. |
 | `coyote-atlas plan` | Return validated bundle identity and target record counts. |
 | `coyote-atlas install --expected-manifest-sha256 SHA256` | Submit that reviewed identity to the configured API. |
+| `coyote-atlas update SOURCE --help` | Show one source importer's arguments. |
+
+Sources are `hgnc`, `vep-metadata`, `vep-diagrams`, `brca-exchange`, `civic`,
+`tp53`, `cosmic` and `clinpgx`. These commands require the `importers` extra.
+VEP updates download upstream data unless `--input-dir` is supplied. Database
+updates are explicitly selected; `clinpgx` writes when invoked and has no dry run.
 
 The equivalent module entry point is `python -m coyote_atlas.cli`.
+
+## Raw input paths and formats
+
+Pass source files explicitly; Atlas does not search the application checkout.
+These are upstream reference exports, not MongoDB BSON dumps or arbitrary JSON.
+
+| Source | Path parameter | Accepted raw format |
+| --- | --- | --- |
+| HGNC | `--hgnc FILE --biomart FILE` | Uncompressed UTF-8 HGNC complete-set TSV and BioMart CSV, including their header rows. |
+| BRCA Exchange | `--input FILE` | Uncompressed UTF-8 full-release TSV; comma-delimited exports with the same headers are also parsed. |
+| CIViC | `--features FILE --variants FILE` | Uncompressed UTF-8 FeatureSummaries and VariantSummaries TSV from the same release; CSV with identical headers is also parsed. |
+| NCI TP53 | `--input FILE` | Uncompressed UTF-8 MutationView functional/structural TSV or CSV. The official `MutationView_r21.csv` is tab-delimited. |
+| COSMIC | `--directory DIR --product PRODUCT` | Official product archives selected by product, release and assembly: `.tar` containing VCF/TSV (optionally gzip-compressed), or the supported signature `.zip` files. See the [product table](knowledgebase-updates.md#cosmic). |
+| ClinPGx | `--zip FILE` | ZIP containing the public `genes.tsv` export. |
+| VEP metadata | `--input-dir DIR` | `manifest.json` plus per-release raw Perl table, HTML tables and JPEG, PNG or restricted SVG diagram. See the [directory layout](vep-metadata-updates.md#local-raw-files). |
+| VEP diagrams | `--input-dir DIR` | The same manifest and per-release JPEG, PNG or restricted SVG files; table files are unnecessary. `--releases 113 114` limits the selection; otherwise all bundled releases are required. |
+
+Text inputs may include a UTF-8 BOM. Plain-text importers do not decompress ZIP or
+gzip files; unpack those exports first. Keep the provider's headers and data shape.
+File extension alone does not establish compatibility. Each parser validates the
+source before publication. Use `coyote-atlas update SOURCE --help` for required
+release, assembly, review-output and database options.
 
 ## Python API
 

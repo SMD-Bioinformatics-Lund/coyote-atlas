@@ -46,8 +46,28 @@ Maintainer workflows can use `coyote_atlas.authoring.draft_bundle(output, versio
 as a context manager. It copies packaged resources to a new directory, lets the
 caller update reviewed data there, then regenerates and validates the inventory.
 An exception leaves an unapproved review copy. This operation neither publishes
-a package nor installs database records. The application repository's VEP maintenance commands use
+a package nor installs database records. Atlas's VEP import commands use
 this workflow with explicit `--output-bundle` and `--bundle-version` arguments.
+
+## Importer tests
+
+Install the selected server wheel and optional `importers`/`test` dependencies before
+running the source-format, backup, endpoint and CLI checks:
+
+```bash
+python -m pytest tests/importers tests/unit tests/smoke -q
+```
+
+These suites use synthetic files and mocked persistence/transports. They do not
+connect to databases or download reference data. `tests/database` retains the
+publication rollback and batch tests moved from the application. Those tests are
+separate, require explicit service authorization and accept only fresh loopback
+replicas created by the application's disposable transaction runner. Do not point
+them at an existing deployment or forwarded database port.
+
+After moving importers, adopt Atlas and the matching server together. The application
+must pin the reviewed Atlas commit and rebuild its retained artifact before deployment;
+an unpublished local checkout is not a replacement for that release selection.
 
 ## Releases
 

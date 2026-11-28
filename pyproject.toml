@@ -20,7 +20,14 @@ Issues = "https://github.com/SMD-Bioinformatics-Lund/coyote-atlas/issues"
 
 [project.optional-dependencies]
 api = ["coyote-server==1.0.0"]
-test = ["pytest==9.0.3", "pytest-cov==7.1.0"]
+importers = [
+    "coyote-server==1.0.0",
+    "pymongo==4.18.3",
+    "python-dotenv==1.2.2",
+    "pillow==13.0.0",
+    "tinyhtml5==2.1.0",
+]
+test = ["pytest==9.0.3", "pytest-cov==7.1.0", "mongomock==4.3.0"]
 
 [project.scripts]
 coyote-atlas = "coyote_atlas.cli:main"
@@ -39,7 +46,7 @@ where = ["src"]
 include = ["coyote_atlas", "coyote_atlas.*"]
 
 [tool.setuptools.package-data]
-coyote_atlas = ["py.typed", "assets/*.svg", "data/reference/*", "data/reference/vep_diagrams/*"]
+coyote_atlas = ["py.typed", "assets/*.svg", "data/reference/*", "data/reference/vep_diagrams/*", "importers/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,3 +74,11 @@ directory = "coverage/html"
 
 [tool.coverage.xml]
 output = "coverage/coverage.xml"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

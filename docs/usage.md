@@ -44,4 +44,21 @@ preservation protections. Review the returned collection statuses.
 
 If a request times out, its outcome is unknown. Inspect the server's audit and
 reference publication state before retrying. Atlas adds no automatic retry,
-background refresh or database migration.
+background refresh or database relocation.
+
+## Source updates
+
+With the optional importers dependencies installed:
+
+```bash
+coyote-atlas update --help
+coyote-atlas update hgnc --help
+coyote-atlas update vep-metadata --help
+coyote-atlas update cosmic --help
+```
+
+Use the source-specific guides linked from the documentation index. These are the
+former application knowledgebase scripts, now installed modules with no application
+checkout requirement. Existing source formats, backup requirements, protected-record
+checks and publication recovery remain in place. Application bootstrap and database
+relocation remain application operations.
